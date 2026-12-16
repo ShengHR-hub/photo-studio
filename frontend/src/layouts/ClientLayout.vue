@@ -90,7 +90,7 @@ onMounted(async () => {
     </main>
 
     <footer class="client-foot">
-      <span>光屿影像工作室 · 预约管理系统</span>
+      <span>光屿影像 · 摄影工作室预约管理系统</span>
     </footer>
   </div>
 </template>

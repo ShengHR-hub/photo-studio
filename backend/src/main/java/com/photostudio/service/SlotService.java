@@ -494,7 +494,7 @@ public class SlotService {
             vo.setRemark(s.getRemark());
 
             BookingOrder order = s.getOrderId() == null ? null : orderMap.get(s.getOrderId());
-            if (order != null) {
+            if (order != null && !clientView) {
                 vo.setOrderId(order.getId());
                 vo.setOrderStatus(order.getStatus());
             }

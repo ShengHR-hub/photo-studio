@@ -99,7 +99,8 @@ router.beforeEach((to) => {
 })
 
 router.afterEach((to) => {
-  document.title = to.meta.title ? to.meta.title + ' · 光屿影像工作室' : '光屿影像工作室'
+  const systemName = '光屿影像 · 摄影工作室预约管理系统'
+  document.title = to.meta.title ? to.meta.title + ' · ' + systemName : systemName
 })
 
 export default router

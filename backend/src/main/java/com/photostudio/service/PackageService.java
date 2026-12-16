@@ -114,6 +114,9 @@ public class PackageService {
         if (pkg == null) {
             throw new BizException(BizCode.NOT_FOUND, "套餐不存在或已删除");
         }
+        if (clientView && (pkg.getStatus() == null || pkg.getStatus() != 1)) {
+            throw new BizException(BizCode.NOT_FOUND, "套餐不存在或已下架");
+        }
         PackageDetailVO vo = new PackageDetailVO();
         vo.setPkg(toVOList(List.of(pkg), true).get(0));
         vo.setContent(pkg.getContent());

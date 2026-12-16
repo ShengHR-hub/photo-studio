@@ -46,6 +46,42 @@ photo-studio/
 
 常用参数：`-ConfigOnly` 只重写配置、`-MysqlBin 'D:\MySQL Server 8.4\bin'` 指定客户端路径、`-SkipData` 不导入演示数据。
 
+#### 不用 PowerShell 时手动建库（Linux / macOS / 任意系统）
+
+答辩电脑不是 Windows 时，按下面四步手动完成同样的事（都在项目根目录执行）：
+
+```bash
+# 1. 建库（utf8mb4）
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS photo_studio DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;"
+
+# 2. 建应用账号并授权（密码自定，至少 8 位）
+mysql -u root -p -e "CREATE USER IF NOT EXISTS 'studio_app'@'%' IDENTIFIED BY '你的密码'; GRANT ALL PRIVILEGES ON photo_studio.* TO 'studio_app'@'%'; FLUSH PRIVILEGES;"
+
+# 3. 导入表结构（会先 DROP 同名表再重建，导入会清空现有数据）
+mysql --default-character-set=utf8mb4 -u root -p photo_studio < sql/schema.sql
+
+# 4. 导入演示数据（档期与订单按「今天」动态生成，任何一天导入都能得到未来 30 天可预约的状态）
+mysql --default-character-set=utf8mb4 -u root -p photo_studio < sql/data.sql
+```
+
+脚本最后会打印一份数据量自检表（套餐 12、样片 48、订单 34、轮播图 5 等），和 PRD 8.3 的下限对照。
+
+第 1 步的脚本还会生成 `backend/config/application-local.yml`，手动建库时需要自己写一份（该文件已在 `.gitignore` 中，不要提交）：
+
+```yaml
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/photo_studio?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: studio_app
+    password: 你的密码
+    driver-class-name: com.mysql.cj.jdbc.Driver
+app:
+  jwt:
+    secret: 至少 32 位的随机字符串
+```
+
+`app.jwt.secret` 留空会在启动时直接报错，不会带着空密钥跑起来。
+
 ### 2. 启动后端
 
 ```powershell
@@ -79,7 +115,7 @@ npm run dev
 | 管理员 | `admin` | `Studio2027` |
 | 客户 | `13800000001` ~ `13800000008` | `Client2027` |
 
-演示数据：套餐类型 6、套餐 12、样片 48、摄影师 5、客户档案 12、沟通备注 14、订单 34（覆盖全部 8 种状态）、评价 8、站内通知 10、轮播图 4、系统参数 10、档期 1510（今天往前 120 天到往后 30 天）。
+演示数据：套餐类型 6、套餐 12、样片 48、摄影师 5、客户档案 12、沟通备注 14、订单 34（覆盖全部 8 种状态）、评价 8、站内通知 10、轮播图 5、系统参数 11、档期 1510（今天往前 120 天到往后 30 天）。
 
 `data.sql` 按「今天」动态生成档期和订单日期，任何一天重新导入都能得到「未来 30 天可预约 + 历史订单」的状态。
 
