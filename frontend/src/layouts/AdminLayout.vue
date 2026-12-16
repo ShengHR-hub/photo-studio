@@ -78,7 +78,7 @@ onMounted(async () => {
     <aside class="glass-sidebar side">
       <div class="side-brand">
         <span class="brand-mark" />
-        <span v-show="!collapsed" class="brand-name">光屿影像</span>
+        <span v-show="!collapsed" class="brand-name">光屿影像 ·<br />摄影工作室预约管理系统</span>
       </div>
 
       <nav class="side-nav">
@@ -110,7 +110,7 @@ onMounted(async () => {
 
         <el-dropdown trigger="click" @command="onCommand">
           <div class="user-chip">
-            <el-avatar :size="30" class="avatar">
+            <el-avatar :size="30" :src="user.avatar || undefined" class="avatar">
               {{ (user.nickname || user.username || '管').slice(0, 1) }}
             </el-avatar>
             <span class="user-name">{{ user.nickname || user.username || '管理员' }}</span>
@@ -159,7 +159,7 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 18px;
+  padding: 0 14px;
   border-bottom: 1px solid var(--card-border);
   flex-shrink: 0;
 }
@@ -184,11 +184,12 @@ onMounted(async () => {
 
 .brand-name {
   font-family: var(--font-serif);
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--ink-900);
   white-space: nowrap;
+  line-height: 1.35;
 }
 
 .side-nav {

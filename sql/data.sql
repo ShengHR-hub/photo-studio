@@ -38,6 +38,17 @@ INSERT INTO `sys_user` (`id`, `username`, `password`, `phone`, `nickname`, `role
 (8, '13800000007', '$2a$10$2QwNQ13NHo54dRscsL869.9NR5DIC20cvNqZOVy.tlotKUMeGuEoK', '13800000007', '唐语汐',     'CUSTOMER', 1, 0),
 (9, '13800000008', '$2a$10$2QwNQ13NHo54dRscsL869.9NR5DIC20cvNqZOVy.tlotKUMeGuEoK', '13800000008', '顾言深',     'CUSTOMER', 1, 0);
 
+-- 演示头像：客户头像没有上传入口，直接写库；文件放在 backend/uploads/demo/ 随仓库一起提交
+UPDATE `sys_user` SET `avatar` = '/uploads/demo/avatar-admin.jpg' WHERE `id` = 1;
+UPDATE `sys_user` SET `avatar` = '/uploads/demo/avatar-user1.jpg' WHERE `id` = 2;
+UPDATE `sys_user` SET `avatar` = '/uploads/demo/avatar-user2.jpg' WHERE `id` = 3;
+UPDATE `sys_user` SET `avatar` = '/uploads/demo/avatar-user3.jpg' WHERE `id` = 4;
+UPDATE `sys_user` SET `avatar` = '/uploads/demo/avatar-user4.jpg' WHERE `id` = 5;
+UPDATE `sys_user` SET `avatar` = '/uploads/demo/avatar-user5.jpg' WHERE `id` = 6;
+UPDATE `sys_user` SET `avatar` = '/uploads/demo/avatar-user6.jpg' WHERE `id` = 7;
+UPDATE `sys_user` SET `avatar` = '/uploads/demo/avatar-user7.jpg' WHERE `id` = 8;
+UPDATE `sys_user` SET `avatar` = '/uploads/demo/avatar-user8.jpg' WHERE `id` = 9;
+
 -- ===========================================================================
 -- 2. 摄影师（specialty 为擅长类型，逗号分隔的 package_category.id）
 -- ===========================================================================
@@ -566,7 +577,7 @@ INSERT INTO `sys_config` (`cfg_key`, `cfg_value`, `remark`) VALUES
 ('slot_am_end',        '12:00',                    '上午档期结束时间（Q1）'),
 ('slot_pm_start',      '14:00',                    '下午档期开始时间（Q1）'),
 ('slot_pm_end',        '17:30',                    '下午档期结束时间（Q1）'),
-('shop_name',          '光屿影像工作室',           '门店名称（演示用虚构名称）'),
+('shop_name',          '光屿影像 · 摄影工作室预约管理系统', '门店名称（首页大标题，演示用虚构名称）'),
 ('shop_phone',         '0571-88880000',            '门店联系电话（演示用虚构号码）'),
 ('shop_address',       '杭州市西湖区文三路 199 号 3 层', '门店地址（演示用虚构地址）'),
 ('glass_enabled',      '1',                        '是否启用毛玻璃效果，0 时使用近不透明降级样式（Q19）');

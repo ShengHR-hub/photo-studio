@@ -47,7 +47,7 @@ function fill(account, password) {
       <div class="auth-side">
         <div class="auth-brand">
           <span class="brand-mark" />
-          <span class="brand-name">光屿影像</span>
+          <span class="brand-name">光屿影像 · 摄影工作室预约管理系统</span>
         </div>
         <p class="auth-slogan serif-title">把每一次快门，都留成可以翻看的旧时光。</p>
         <ul class="auth-points">
@@ -152,8 +152,8 @@ function fill(account, password) {
 
 .brand-name {
   font-family: var(--font-serif);
-  font-size: 18px;
-  letter-spacing: 0.1em;
+  font-size: 16px;
+  letter-spacing: 0.04em;
 }
 
 .auth-slogan {

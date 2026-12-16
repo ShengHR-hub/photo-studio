@@ -66,7 +66,7 @@ mysql --default-character-set=utf8mb4 -u root -p photo_studio < sql/data.sql
 
 脚本最后会打印一份数据量自检表（套餐 12、样片 48、订单 34、轮播图 5 等），和 PRD 8.3 的下限对照。
 
-第 1 步的脚本还会生成 `backend/config/application-local.yml`，手动建库时需要自己写一份（该文件已在 `.gitignore` 中，不要提交）：
+第 1 步的 PowerShell 脚本还会生成 `backend/config/application-local.yml`，手动建库时需要自己写一份（该文件已在 `.gitignore` 中，不要提交）：
 
 ```yaml
 spring:

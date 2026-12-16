@@ -108,7 +108,7 @@ public class SysConfigService {
 
     public ShopInfoVO shopInfo() {
         ShopInfoVO vo = new ShopInfoVO();
-        vo.setName(getString(KEY_SHOP_NAME, "光屿影像工作室"));
+        vo.setName(getString(KEY_SHOP_NAME, "光屿影像 · 摄影工作室预约管理系统"));
         vo.setPhone(getString(KEY_SHOP_PHONE, ""));
         vo.setAddress(getString(KEY_SHOP_ADDRESS, ""));
         vo.setGlassEnabled(getInt(KEY_GLASS_ENABLED, 1));

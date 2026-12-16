@@ -50,7 +50,7 @@ onMounted(async () => {
       <div class="topbar-inner">
         <router-link to="/app/home" class="brand">
           <span class="brand-mark" />
-          <span class="brand-name">光屿影像</span>
+          <span class="brand-name">光屿影像 · 摄影工作室预约管理系统</span>
         </router-link>
 
         <nav class="nav">
@@ -139,10 +139,11 @@ onMounted(async () => {
 
 .brand-name {
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--ink-900);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .nav {

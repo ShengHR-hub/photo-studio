@@ -104,7 +104,7 @@ onUnmounted(() => {
     </section>
     <section class="panel hero">
       <div class="hero-text">
-        <div class="hero-shop">{{ home.shop.name || '光屿影像工作室' }}</div>
+        <div class="hero-shop">{{ home.shop.name || '光屿影像 · 摄影工作室预约管理系统' }}</div>
         <h1 class="hero-title serif-title">把每一次快门，都留成可以翻看的旧时光</h1>
         <p class="hero-desc">
           在线选择套餐与拍摄档期，提交后由门店审核确认；拍摄、选片、交付每一步都会在「我的订单」里留痕。
