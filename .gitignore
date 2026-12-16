@@ -1,0 +1,33 @@
+# 本地配置（含数据库密码），严禁提交
+backend/config/application-local.yml
+backend/config/*.yml
+
+# 构建产物与依赖
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# 本地运行日志
+backend/*.log
+frontend/*.log
+
+# 管理端上传的图片不入库；backend/uploads/demo/ 下的演示占位图随项目提交
+backend/uploads/packages/
+backend/uploads/samples/
+backend/uploads/photographers/
+backend/uploads/banners/
+backend/uploads/avatars/
+backend/uploads/categories/
+
+# 数据库导出备份
+backup/
+*.sql.gz
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# 系统
+.DS_Store
+Thumbs.db
